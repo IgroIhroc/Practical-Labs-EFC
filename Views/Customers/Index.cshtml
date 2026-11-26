@@ -1,0 +1,55 @@
+@model CustomersPage
+@{
+    ViewData["Title"] = "Покупці";
+    var lastSort = Model.Sort switch { "last" => "ascending", "last-desc" => "descending", _ => null };
+    var addressSort = Model.Sort switch { "address" => "ascending", "address-desc" => "descending", _ => null };
+}
+<div class="page-heading">
+    <h1>Покупці</h1>
+    <a class="button" asp-action="Create">Додати покупця</a>
+</div>
+<form class="filters" asp-action="Index" method="get">
+    <label for="search">Ім’я або прізвище</label>
+    <input type="search" id="search" name="search" value="@Model.Search" />
+    <input type="hidden" name="sort" value="@Model.Sort" />
+    <button class="button secondary" type="submit">Знайти</button>
+    @if (Model.Search.Length > 0)
+    {
+        <a asp-action="Index" asp-route-sort="@Model.Sort">Скинути пошук</a>
+    }
+</form>
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th scope="col" aria-sort="@lastSort"><a asp-action="Index" asp-route-search="@Model.Search"
+                    asp-route-sort="@(Model.Sort == "last" ? "last-desc" : "last")">Прізвище</a><span aria-hidden="true">@(lastSort == "ascending" ? " ↑" : lastSort == "descending" ? " ↓" : "")</span></th>
+                <th scope="col">Ім’я</th>
+                <th scope="col" aria-sort="@addressSort"><a asp-action="Index" asp-route-search="@Model.Search"
+                    asp-route-sort="@(Model.Sort == "address" ? "address-desc" : "address")">Адреса</a><span aria-hidden="true">@(addressSort == "ascending" ? " ↑" : addressSort == "descending" ? " ↓" : "")</span></th>
+                <th scope="col" class="number">Знижка</th>
+                <th scope="col">Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var customer in Model.Customers)
+            {
+                <tr>
+                    <td>@customer.LastName</td>
+                    <td>@customer.FirstName</td>
+                    <td>@customer.Address</td>
+                    <td class="number">@customer.Discount%</td>
+                    <td class="row-actions">
+                        <a asp-action="Details" asp-route-id="@customer.Id">Деталі</a>
+                        <a asp-action="Edit" asp-route-id="@customer.Id">Редагувати</a>
+                        <a asp-action="Delete" asp-route-id="@customer.Id">Видалити</a>
+                    </td>
+                </tr>
+            }
+            @if (Model.Customers.Count == 0)
+            {
+                <tr><td colspan="5" class="muted">Покупців не знайдено.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

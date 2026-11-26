@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Головна";
+}
+<section class="hero">
+    <h1>Облік замовлень</h1>
+    <p>Оформлюйте покупки в супермаркетах і переглядайте історію замовлень.</p>
+    <div class="actions">
+        <a class="button" asp-controller="Orders" asp-action="Create">Нове замовлення</a>
+        <a class="button secondary" asp-controller="Orders" asp-action="Index">Усі замовлення</a>
+    </div>
+</section>
+<section class="directory" aria-labelledby="directories">
+    <h2 id="directories">Довідники</h2>
+    <div class="cards">
+        <a asp-controller="Products" asp-action="Index"><strong>Продукти</strong><span>Назви й ціни</span></a>
+        <a asp-controller="Customers" asp-action="Index"><strong>Покупці</strong><span>Адреси й знижки</span></a>
+        <a asp-controller="Supermarkets" asp-action="Index"><strong>Супермаркети</strong><span>Магазини та їхні адреси</span></a>
+    </div>
+</section>

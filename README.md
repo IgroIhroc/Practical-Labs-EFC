@@ -1,4 +1,23 @@
 # Practice 4 EFC
+
+## Запуск Shopping
+
+Для роботи потрібні .NET 10 SDK і доступний екземпляр SQL Server. Стандартна конфігурація використовує SQL Server Express LocalDB. [Завантаження .NET SDK](https://dotnet.microsoft.com/download/dotnet/10.0), [встановлення SQL Server Express LocalDB](https://learn.microsoft.com/sql/database-engine/configure-windows/sql-server-express-localdb).
+
+Запустіть проєкт командою з каталогу, де лежить `Shopping.csproj`.
+
+```powershell
+dotnet run -- --urls http://localhost:5185
+```
+
+Відкрийте [Shopping](http://localhost:5185). Під час першого запуску EF Core застосує міграції та додасть приклади продуктів, покупців, супермаркетів і замовлення. У SQL Server Object Explorer підключіться до `(localdb)\MSSQLLocalDB` і відкрийте базу `ShoppingLab5`. Для іншого екземпляра SQL Server задайте `ConnectionStrings:Shopping` у `appsettings.json` або змінну середовища `ConnectionStrings__Shopping`.
+
+У формі замовлення введіть кількість для потрібних продуктів. Порожні поля пропускаються. У списку замовлень посилання «Деталі» показує кількість, ціну за одиницю, суму кожної позиції та загальну вартість. Сума позиції округлюється до копійок, а підсумок складається із сум позицій. Знижка зберігається в картці покупця як довідкове поле.
+
+У базі ціна та дробова кількість мають тип `decimal`, а назви й адреси підтримують Unicode. Позиції зберігають ціну на момент додавання до замовлення. Видалення замовлення видаляє всі його позиції. Щоб видалити запис довідника, який використовується в історії, спочатку змініть або видаліть відповідні замовлення.
+
+## Завдання
+
 Your task is to create a Shopping system (registration of orders).
 The system have to provide the storage of information about the date of the order, the store (supermarket), the list of ordered products and their quantity.
 The customer would have the ability to select a store to purchase products, select the items from the list (with a view of the price) and specify the quantity of products.

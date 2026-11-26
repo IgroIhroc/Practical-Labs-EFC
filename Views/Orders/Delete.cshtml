@@ -1,0 +1,12 @@
+@model Order
+@{
+    ViewData["Title"] = $"Видалення замовлення №{Model.Id}";
+}
+<h1>@ViewData["Title"]</h1>
+<p>Видалити замовлення покупця <strong>@Model.Customer.FullName</strong> у магазині <strong>@Model.Supermarket.Name</strong> від @Model.OrderDate.ToString("dd.MM.yyyy HH:mm")?</p>
+<partial name="_OrderLines" model="Model" />
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="actions">
+    <input type="hidden" name="version" value="@Convert.ToBase64String(Model.Version)" />
+    <button class="button danger" type="submit">Видалити замовлення</button>
+    <a class="button secondary" asp-action="Index" asp-route-id="@Model.Id">Скасувати</a>
+</form>

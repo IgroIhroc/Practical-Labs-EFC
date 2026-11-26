@@ -1,0 +1,12 @@
+@model Supermarket
+@{
+    ViewData["Title"] = "Новий супермаркет";
+}
+<h1>@ViewData["Title"]</h1>
+<form asp-action="Create" method="post">
+    <partial name="_Fields" />
+    <div class="actions">
+        <button class="button" type="submit">Зберегти</button>
+        <a class="button secondary" asp-action="Index">Скасувати</a>
+    </div>
+</form>

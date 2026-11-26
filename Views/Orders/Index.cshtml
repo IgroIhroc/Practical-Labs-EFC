@@ -1,0 +1,52 @@
+@model OrdersPage
+@{
+    ViewData["Title"] = "Замовлення";
+}
+<div class="page-heading">
+    <h1>Замовлення</h1>
+    <a class="button" asp-action="Create">Нове замовлення</a>
+</div>
+
+@if (TempData["Notice"] is string notice)
+{
+    <p class="notice" role="status">@notice</p>
+}
+
+@if (Model.Orders.Count == 0)
+{
+    <p class="empty">Замовлень ще немає.</p>
+}
+else
+{
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th scope="col">Дата й час</th><th scope="col">Покупець</th><th scope="col">Супермаркет</th><th scope="col">Дії</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model.Orders)
+                {
+                    <tr class="@(order.Id == Model.SelectedOrder?.Id ? "selected" : null)">
+                        <td>@order.OrderDate.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@order.Customer.FullName</td>
+                        <td>@order.Supermarket.Name</td>
+                        <td class="row-actions">
+                            <a asp-action="Index" asp-route-id="@order.Id" asp-fragment="order-details"
+                               aria-current="@(order.Id == Model.SelectedOrder?.Id ? "true" : null)">Деталі</a>
+                            <a asp-action="Edit" asp-route-id="@order.Id">Редагувати</a>
+                            <a asp-action="Delete" asp-route-id="@order.Id">Видалити</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@if (Model.SelectedOrder is { } selected)
+{
+    <section class="order-details" id="order-details" aria-labelledby="order-details-title">
+        <h2 id="order-details-title">Замовлення №@selected.Id</h2>
+        <partial name="_OrderLines" model="selected" />
+    </section>
+}

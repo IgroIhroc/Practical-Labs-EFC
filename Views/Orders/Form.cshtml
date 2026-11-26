@@ -1,0 +1,74 @@
+@model OrderForm
+@{
+    var orderId = ViewData["OrderId"] as int?;
+    var action = orderId.HasValue ? "Edit" : "Create";
+    ViewData["Title"] = orderId.HasValue ? $"Редагування замовлення №{orderId}" : "Нове замовлення";
+}
+<h1>@ViewData["Title"]</h1>
+<form asp-action="@action" asp-route-id="@orderId" method="post">
+    @if (orderId.HasValue)
+    {
+        <input asp-for="Version" type="hidden" />
+    }
+    <div asp-validation-summary="All" class="validation" role="alert"></div>
+    <div class="field-grid">
+        <div class="field">
+            <label asp-for="CustomerId"></label>
+            <select asp-for="CustomerId" asp-items="Model.Customers" required>
+                <option value="">Виберіть покупця</option>
+            </select>
+            <span asp-validation-for="CustomerId" class="validation"></span>
+        </div>
+        <div class="field">
+            <label asp-for="SupermarketId"></label>
+            <select asp-for="SupermarketId" asp-items="Model.Supermarkets" required>
+                <option value="">Виберіть супермаркет</option>
+            </select>
+            <span asp-validation-for="SupermarketId" class="validation"></span>
+        </div>
+        <div class="field">
+            <label asp-for="OrderDate"></label>
+            <input asp-for="OrderDate" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" required />
+            <span asp-validation-for="OrderDate" class="validation"></span>
+        </div>
+    </div>
+
+    <section class="order-details" aria-labelledby="products-title">
+        <h2 id="products-title">Продукти</h2>
+        @if (Model.Products.Count == 0)
+        {
+            <p class="empty">Каталог порожній. <a asp-controller="Products" asp-action="Create">Додайте продукт</a>, щоб оформити замовлення.</p>
+        }
+        else
+        {
+            <p class="muted" id="quantities-help">Введіть кількість для потрібних продуктів. Порожні поля не включаються в замовлення.</p>
+            <div class="table-wrap">
+                <table aria-describedby="quantities-help">
+                    <thead>
+                        <tr><th scope="col">Продукт</th><th scope="col" class="number">Ціна, грн</th><th scope="col">Кількість</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var product in Model.Products)
+                        {
+                            var name = $"Quantities[{product.Id}]";
+                            var value = ViewData.ModelState.TryGetValue(name, out var entry)
+                                ? entry.AttemptedValue
+                                : Model.Quantities.GetValueOrDefault(product.Id)?.ToString("0.###");
+                            <tr>
+                                <th scope="row"><label for="quantity-@product.Id">@product.Name</label></th>
+                                <td class="number">@product.Price.ToString("0.00")</td>
+                                <td><input class="quantity" id="quantity-@product.Id" name="@name" value="@value"
+                                           type="number" min="0.001" max="999999.999" step="0.001" aria-label="Кількість продукту «@product.Name»" /></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+
+    <div class="actions">
+        <button class="button" type="submit">Зберегти замовлення</button>
+        <a class="button secondary" asp-action="Index" asp-route-id="@orderId">Скасувати</a>
+    </div>
+</form>

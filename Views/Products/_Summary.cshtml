@@ -1,0 +1,8 @@
+@model Product
+
+<dl>
+    <dt>@Html.DisplayNameFor(product => product.Name)</dt>
+    <dd>@Html.DisplayFor(product => product.Name)</dd>
+    <dt>@Html.DisplayNameFor(product => product.Price)</dt>
+    <dd>@Model.Price.ToString("0.00")</dd>
+</dl>

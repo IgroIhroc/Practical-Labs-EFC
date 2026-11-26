@@ -1,0 +1,48 @@
+@model SupermarketsPage
+@{
+    ViewData["Title"] = "Супермаркети";
+}
+<div class="page-heading">
+    <h1>Супермаркети</h1>
+    <a class="button" asp-action="Create">Додати супермаркет</a>
+</div>
+@if (Model.Supermarkets.Count == 0)
+{
+    <p class="empty">Супермаркетів ще немає.</p>
+}
+else
+{
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Назва</th><th scope="col">Адреса</th><th scope="col">Дії</th></tr></thead>
+            <tbody>
+                @foreach (var store in Model.Supermarkets)
+                {
+                    <tr>
+                        <th scope="row">@store.Name</th>
+                        <td>@store.Address</td>
+                        <td class="row-actions">
+                            <a asp-action="Details" asp-route-id="@store.Id">Деталі</a>
+                            <a asp-action="Edit" asp-route-id="@store.Id">Редагувати</a>
+                            <a asp-action="Delete" asp-route-id="@store.Id">Видалити</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="pagination" aria-label="Сторінки супермаркетів">
+            @if (Model.Page > 1)
+            {
+                <a class="button secondary" rel="prev" asp-action="Index" asp-route-pageNumber="@(Model.Page - 1)">Попередня</a>
+            }
+            <span>Сторінка @Model.Page з @Model.TotalPages</span>
+            @if (Model.Page < Model.TotalPages)
+            {
+                <a class="button secondary" rel="next" asp-action="Index" asp-route-pageNumber="@(Model.Page + 1)">Наступна</a>
+            }
+        </nav>
+    }
+}

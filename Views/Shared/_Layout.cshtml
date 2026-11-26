@@ -1,0 +1,34 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var navigation = new (string Controller, string Label)[]
+    {
+        ("Orders", "Замовлення"), ("Products", "Продукти"),
+        ("Customers", "Покупці"), ("Supermarkets", "Супермаркети")
+    };
+}
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Shopping</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" asp-controller="Home" asp-action="Index">Shopping<span>.</span></a>
+            <nav aria-label="Основна навігація">
+                @foreach (var item in navigation)
+                {
+                    <a asp-controller="@item.Controller" asp-action="Index" asp-route-id=""
+                       aria-current="@(controller == item.Controller ? "page" : null)">@item.Label</a>
+                }
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        @RenderBody()
+    </main>
+</body>
+</html>

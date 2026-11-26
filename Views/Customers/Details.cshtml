@@ -1,0 +1,10 @@
+@model Customer
+@{
+    ViewData["Title"] = Model.FullName;
+}
+<h1>@Model.FullName</h1>
+<partial name="_Summary" />
+<div class="actions">
+    <a class="button" asp-action="Edit" asp-route-id="@Model.Id">Редагувати</a>
+    <a class="button secondary" asp-action="Index">До списку</a>
+</div>
